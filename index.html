@@ -147,6 +147,16 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
 .t-pink{color:#f472b6;border-color:rgba(244,114,182,.5)}
 .t-green{color:#34d399;border-color:rgba(52,211,153,.5)}
 [data-theme="light"] .t-pink{color:#be185d}[data-theme="light"] .t-green{color:#047857}
+
+#langToggle{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:.9rem;transition:border-color .2s,transform .2s}
+#langToggle:hover{border-color:var(--accent);transform:translateY(-1px)}
+[dir="rtl"] .hero{text-align:right}
+[dir="rtl"] .skill-grid,[dir="rtl"] .arsenal-group,[dir="rtl"] .expertise{text-align:right}
+[dir="rtl"] .card ul{margin:0 20px 20px 0}
+[dir="rtl"] .arch-arrow{transform:scaleX(-1)}
+[dir="rtl"] .kicker{letter-spacing:.02em}
+[dir="rtl"] body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+.post-card .post-date:empty{display:none}
 @media(max-width:860px){.skill-grid,.expertise{grid-template-columns:1fr}}
 @media(max-width:860px){.featured,.grid{grid-template-columns:1fr}.nav nav{display:none}.hero{padding:60px 0 48px}section{padding:48px 0}.card{padding:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.badge .dot{animation:none}.btn:hover,.card:hover,.stat:hover,.chip:hover{transform:none}}
@@ -157,8 +167,9 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
   <div class="wrap nav">
     <a class="logo" href="#top">Guy<span> Grinberg</span></a>
     <nav aria-label="Main">
-      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#posts">Posts</a><a href="#contact">Contact</a>
     </nav>
+    <button id="langToggle" type="button" aria-pressed="false" aria-label="Switch language / החלפת שפה">עב</button>
     <button id="themeToggle" type="button" aria-pressed="false">Light</button>
   </div>
 </header>
@@ -166,7 +177,7 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <span class="badge"><span class="dot" aria-hidden="true"></span>Sderot, Israel · Open to junior backend / full-stack roles</span>
+      <span class="badge"><span class="dot" aria-hidden="true"></span>Sderot, Israel · Open to junior backend / full-stack / QA roles · South &amp; Center Israel</span>
       <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
         <img src="assets/profile.jpg" alt="Guy Grinberg" width="128" height="128" style="width:128px;height:128px;object-fit:cover;border-radius:50%;border:3px solid rgba(124,108,255,.65);box-shadow:0 12px 36px rgba(79,91,255,.35)">
         <h1 style="margin:0">Hi, I'm Guy Grinberg.<br><span class="grad">Junior Backend / Full-Stack Developer</span></h1>
@@ -225,11 +236,11 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
         <div style="flex:1 1 180px;border:1px solid rgba(124,108,255,.45);border-radius:14px;padding:16px">
           <strong>React + Vite</strong><br><span>Frontend · Hebrew/RTL · dark/light · dashboards, alerts, purchase orders</span>
         </div>
-        <div aria-hidden="true" style="align-self:center;font-size:22px">→</div>
+        <div class="arch-arrow" aria-hidden="true" style="align-self:center;font-size:22px">→</div>
         <div style="flex:1 1 200px;border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:16px">
           <strong>Node.js / Express REST API</strong><br><span>JWT auth, admin/worker roles · SQLite (WAL) · audit log &amp; undo</span>
         </div>
-        <div aria-hidden="true" style="align-self:center;font-size:22px">→</div>
+        <div class="arch-arrow" aria-hidden="true" style="align-self:center;font-size:22px">→</div>
         <div style="flex:1 1 200px;border:1px solid rgba(52,211,153,.45);border-radius:14px;padding:16px">
           <strong>Python / FastAPI AI service</strong><br><span>XGBoost demand forecast · shrinkage detection from stock movements</span>
         </div>
@@ -368,9 +379,24 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
     </div>
   </section>
 
+
+  <section id="posts" class="wrap" aria-labelledby="posts-h">
+    <p class="kicker">Writing</p><h2 id="posts-h">Posts</h2>
+    <p class="sub">Things I share on LinkedIn about building SmartStock and breaking into tech.</p>
+    <div class="grid" style="margin-top:0">
+      <article class="card post-card" data-post-title="ה־AI לא מחליף אותנו. הוא מחזיר לנו את הזמן לחשוב." data-post-date="December 2026" data-post-excerpt="בחודשיים האחרונים אני עובד עם Claude Code…" data-post-url="https://www.linkedin.com/posts/guygrinberg1_claudecode-ai-productivity-share-7537752466269077504-MHqW/">
+        <span class="tag">LinkedIn</span>
+        <h3 class="post-title" dir="rtl" lang="he">ה־AI לא מחליף אותנו. הוא מחזיר לנו את הזמן לחשוב.</h3>
+        <p class="post-date" style="font-weight:700;color:var(--accent)">December 2026</p>
+        <p class="post-excerpt" dir="rtl" lang="he">בחודשיים האחרונים אני עובד עם Claude Code…</p>
+        <a class="btn ghost post-link" href="https://www.linkedin.com/posts/guygrinberg1_claudecode-ai-productivity-share-7537752466269077504-MHqW/" target="_blank" rel="noopener">Read on LinkedIn</a>
+      </article>
+    </div>
+  </section>
+
   <section id="contact" class="wrap contact" aria-labelledby="contact-h"><div class="contact-card">
     <p class="kicker">Contact</p><h2 id="contact-h">Let's Build Something Together</h2>
-    <p class="sub" style="margin-inline:auto">Open to junior backend / full-stack roles in central and southern Israel. The fastest way to see my work is the live SmartStock demo.</p>
+    <p class="sub" style="margin-inline:auto">Open to junior backend / full-stack / QA roles in South &amp; Center Israel. The fastest way to see my work is the live SmartStock demo.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:guy.grinberg27@gmail.com">guy.grinberg27@gmail.com</a>
       <a class="btn ghost" href="https://linkedin.com/in/guygrinberg1" target="_blank" rel="noopener">LinkedIn</a>
@@ -386,8 +412,8 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
 
 <script>
 (function(){
-  var root=document.documentElement, btn=document.getElementById('themeToggle');
-  function set(theme){root.setAttribute('data-theme',theme);btn.textContent=theme==='dark'?'Light':'Dark';btn.setAttribute('aria-pressed',theme==='dark'?'true':'false');try{localStorage.setItem('portfolio-theme',theme)}catch(e){}}
+  var root=document.documentElement, btn=document.getElementById('themeToggle'), currentLang='en';
+  function set(theme){root.setAttribute('data-theme',theme);btn.textContent=(typeof currentLang!=='undefined'&&currentLang==='he')?(theme==='dark'?'בהיר':'כהה'):(theme==='dark'?'Light':'Dark');btn.setAttribute('aria-pressed',theme==='dark'?'true':'false');try{localStorage.setItem('portfolio-theme',theme)}catch(e){}}
   var saved=null; try{saved=localStorage.getItem('portfolio-theme')}catch(e){}
   set(saved||'dark')
   
@@ -419,6 +445,44 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
       g.style.display=(f==='all'||g.getAttribute('data-category')===f)?'':'none';
     });
   })});
+
+  /* ---- Hebrew / English toggle ---- */
+  var HE = {"Projects": "פרויקטים", "Skills": "כישורים", "Experience": "ניסיון", "Education": "השכלה", "Posts": "פוסטים", "Contact": "צור קשר", "Sderot, Israel · Open to junior backend / full-stack / QA roles · South & Center Israel": "שדרות, ישראל · פתוח למשרות Junior Backend / Full-Stack / QA · דרום ומרכז", "Hi, I'm Guy Grinberg.": "היי, אני גיא גרינברג.", "Junior Backend / Full-Stack Developer": "מפתח Junior Backend / Full-Stack", "Python, Node.js, React & Applied AI. I build full-stack products end to end — REST APIs, SQL databases, Docker and CI/CD — and I shipped SmartStock, a live AI-powered inventory platform with XGBoost demand forecasting and a local-LLM agent. Engineering background from Rafael, hands-on retail operations experience at Super-Pharm.": "Python, Node.js, React ו־AI יישומי. אני בונה מוצרי Full-Stack מקצה לקצה — REST APIs, מסדי SQL, Docker ו־CI/CD — ופרסמתי את SmartStock, פלטפורמת מלאי חכמה וחיה עם חיזוי ביקוש ב־XGBoost וסוכן LLM מקומי. רקע הנדסי מרפאל וניסיון תפעולי מהשטח בסופר־פארם.", "Open live demo": "פתיחת הדמו החי", "Download CV": "הורדת קורות חיים", "Backend tests": "טסטי Backend", "Playwright E2E tests": "טסטי Playwright E2E", "Projects on GitHub": "פרויקטים ב־GitHub", "Live": "חי", "SmartStock demo deployed": "דמו SmartStock פורסם", "Portfolio": "תיק עבודות", "Real systems, with live demos, tests and CI — not exercises.": "מערכות אמיתיות, עם דמו חי, טסטים ו־CI — לא תרגילים.", "Featured": "פרויקט מרכזי", "SmartStock — AI-Powered Inventory Platform": "SmartStock — פלטפורמת מלאי חכמה", "Full-stack retail inventory system built as a final project and developed further as a product: React + Vite frontend, Node.js/Express REST API, Python/FastAPI AI service, SQLite (WAL mode), admin/worker roles with JWT authentication.": "מערכת מלאי קמעונאית Full-Stack שנבנתה כפרויקט סיום והמשיכה להתפתח כמוצר: ממשק React + Vite, REST API ב־Node.js/Express, שירות AI ב־Python/FastAPI, מסד SQLite במצב WAL, והרשאות מנהל/עובד עם JWT.", "XGBoost demand forecasting": "חיזוי ביקוש ב־XGBoost", "with weekday and holiday effects — ~6% MAE improvement vs a strong baseline in walk-forward backtesting on simulated store data, with explainable restock recommendations.": "כולל אפקטי יום־בשבוע וחגים — שיפור של כ־6% ב־MAE מול baseline חזק בבדיקת walk-forward על נתוני סימולציה, עם המלצות חידוש מוסברות.", "Shrinkage detection": "זיהוי חוסרים", "by reconstructing expected inventory from stock movements, plus z-score anomaly detection and an acknowledge / investigate / resolve workflow.": "על ידי שחזור המלאי הצפוי מתנועות המלאי, בתוספת זיהוי חריגות ב־z-score ותהליך טיפול של אישור / חקירה / סגירה.", ", a local-LLM agent (Ollama) that performs real actions in the system, with a full audit log and safe undo — business data never leaves the machine.": ", סוכן LLM מקומי (Ollama) שמבצע פעולות אמיתיות במערכת, עם יומן ביקורת מלא ו־undo בטוח — נתוני העסק לא עוזבים את המחשב.", "Purchase orders, CSV import/export with per-row error reporting, live store simulator, Hebrew/English RTL interface, dark/light mode.": "הזמנות רכש, ייבוא וייצוא CSV עם דיווח שגיאות לפי שורה, סימולטור חנות חי, ממשק עברית/אנגלית עם RTL ומצב כהה/בהיר.", "Docker Compose stack, GitHub Actions CI,": "מערך Docker Compose, CI ב־GitHub Actions,", "85 backend tests + 6 Playwright E2E tests": "85 טסטי Backend ו־6 טסטי Playwright E2E", ", deployed live demo.": ", ודמו חי פורסם.", "Live demo": "דמו חי", "Code on GitHub": "קוד ב־GitHub", "Demo login: admin@smartstock.com / smartstock123. The free-tier server may take about a minute to wake on first load. Atlas is designed to run on a local model, so in the public demo it answers with a simple fallback — the XGBoost forecasting service is live.": "כניסה לדמו: admin@smartstock.com / smartstock123. השרת החינמי עשוי לקחת כדקה להתעורר בטעינה ראשונה. Atlas מתוכנן לרוץ על מודל מקומי, ולכן בדמו הציבורי הוא עונה במנגנון גיבוי פשוט — שירות חיזוי ה־XGBoost חי.", "SmartStock architecture": "ארכיטקטורת SmartStock", "Three separated services with clear contracts, each tested and deployed independently.": "שלושה שירותים מופרדים עם חוזים ברורים, כל אחד נבדק ונפרס בנפרד.", "Frontend · Hebrew/RTL · dark/light · dashboards, alerts, purchase orders": "ממשק · עברית/RTL · כהה/בהיר · דשבורדים, התראות, הזמנות רכש", "JWT auth, admin/worker roles · SQLite (WAL) · audit log & undo": "אימות JWT, הרשאות מנהל/עובד · SQLite (WAL) · יומן ביקורת ו־undo", "Python / FastAPI AI service": "שירות AI ב־Python / FastAPI", "XGBoost demand forecast · shrinkage detection from stock movements": "חיזוי ביקוש ב־XGBoost · זיהוי חוסרים מתנועות מלאי", "Atlas · local LLM (Ollama)": "Atlas · LLM מקומי (Ollama)", "Agent actions in-system · full audit trail · safe undo · data stays on-machine": "פעולות סוכן במערכת · יומן ביקורת מלא · undo בטוח · הנתונים נשארים במחשב", "Deployment: Docker Compose · GitHub Actions CI (85 backend + 6 Playwright E2E tests) · live demo on Render.": "פריסה: Docker Compose · CI ב־GitHub Actions (85 טסטי Backend ו־6 טסטי Playwright E2E) · דמו חי ב־Render.", "Python network-analytics desktop app (CustomTkinter, NetworkX, pandas, Matplotlib): side-by-side graph comparison from CSV, centrality, density, diameter and average-path metrics, automated insight reports, and background-thread analysis that keeps the UI responsive.": "אפליקציית דסקטופ ב־Python לניתוח רשתות (CustomTkinter, NetworkX, pandas, Matplotlib): השוואת גרפים זה לצד זה מ־CSV, מדדי מרכזיות, צפיפות, קוטר ומסלול ממוצע, דוחות תובנות אוטומטיים וניתוח ברקע ששומר על ממשק מגיב.", "Modular vanilla-JavaScript web game with 11 modes, tiered achievements and a daily challenge. localStorage persistence, responsive and accessible UI (ARIA, keyboard shortcuts), deployed on GitHub Pages.": "משחק רשת מודולרי ב־JavaScript נקי עם 11 מצבים, הישגים מדורגים ואתגר יומי. שמירה ב־localStorage, ממשק רספונסיבי ונגיש (ARIA, קיצורי מקלדת), פורסם ב־GitHub Pages.", "Accessibility": "נגישות", "What I Bring to the Table": "מה אני מביא לשולחן", "A comprehensive toolkit built through hands-on project work": "ארגז כלים מקיף שנבנה מעבודת פרויקטים מעשית", "Categories": "קטגוריות", "Languages": "שפות", "Core languages I build with": "השפות המרכזיות שאני בונה בהן", "Programming": "תכנות", "Fundamentals & patterns": "יסודות ודפוסים", "Data Structures": "מבני נתונים", "Algorithms": "אלגוריתמים", "Libraries & AI": "ספריות ו־AI", "ML & data tooling": "כלי ML ונתונים", "Cloud & DevOps": "ענן ו־DevOps", "Infrastructure & deployment": "תשתיות ופריסה", "Databases": "מסדי נתונים", "Data storage & querying": "אחסון ושאילתות נתונים", "Web & APIs": "ווב ו־APIs", "Frontend & API design": "ממשק ועיצוב API", "Tools": "כלים", "Productivity & workflow": "פרודוקטיביות ותהליך עבודה", "Unit Testing": "בדיקות יחידה", "AI Tools Arsenal": "ארסנל כלי ה־AI", "AI tools I use to build faster and smarter": "כלי AI שאני משתמש בהם כדי לבנות מהר וחכם יותר", "All": "הכול", "AI-Assisted Development": "פיתוח בסיוע AI", "No-Code": "ללא קוד", "Automation": "אוטומציה", "Intermediate": "בינוני", "Learning": "לומד", "Expertise": "מומחיות", "How I Work": "איך אני עובד", "Three areas I bring to a team, proven in the projects above.": "שלושה תחומים שאני מביא לצוות, מוכחים בפרויקטים למעלה.", "Web Development (JavaScript/React)": "פיתוח ווב (JavaScript/React)", "Building modern, responsive web applications with industry-standard technologies and best practices.": "בניית אפליקציות ווב מודרניות ורספונסיביות בטכנולוגיות סטנדרטיות ובשיטות עבודה מומלצות.", "Frontend Development": "פיתוח ממשק", "Agile Methodologies (Scrum, Kanban)": "מתודולוגיות Agile (Scrum, Kanban)", "Experienced in iterative development workflows that emphasize collaboration, adaptability, and continuous improvement.": "ניסיון בתהליכי פיתוח איטרטיביים שמדגישים שיתוף פעולה, גמישות ושיפור מתמיד.", "Sprint Planning": "תכנון ספרינט", "APIs & Services Architecture": "ארכיטקטורת APIs ושירותים", "Designing systems as separated services with clear contracts — in SmartStock, a React frontend, a Node.js/Express REST API and a Python/FastAPI AI service, each deployed and tested independently.": "עיצוב מערכות כשירותים מופרדים עם חוזים ברורים — ב־SmartStock: ממשק React, REST API ב־Node.js/Express ושירות AI ב־Python/FastAPI, כל אחד נפרס ונבדק בנפרד.", "API Design": "עיצוב API", "Service Separation": "הפרדת שירותים", "Career": "קריירה", "Engineering rigor, plus the operational side of the systems I build.": "קפדנות הנדסית, לצד הצד התפעולי של המערכות שאני בונה.", "2025 – Present": "2025 – היום", "Customer Service & Operations Associate": "נציג שירות לקוחות ותפעול", "Super-Pharm, Israel": "סופר־פארם, ישראל", "Front-line retail operations: inventory, service and day-to-day store processes — the real-world workflow SmartStock is built for.": "תפעול קמעונאי מהשטח: מלאי, שירות ותהליכי חנות יומיומיים — תהליך העבודה האמיתי ש־SmartStock נבנה עבורו.", "Electrical Engineer": "מהנדס חשמל", "Rafael Advanced Defense Systems": "רפאל מערכות לחימה מתקדמות", "Electrical engineering in a defense environment, including work that achieved a 10% reduction in downtime.": "הנדסת חשמל בסביבה ביטחונית, כולל עבודה שהשיגה הפחתה של 10% בזמן השבתה.", "Background": "רקע", "Education & Training": "השכלה והכשרה", "B.Sc. Information Systems": "תואר ראשון במערכות מידע", "Programming Technology track": "התמחות בטכנולוגיות תכנות", "Final project: SmartStock, the AI-powered inventory platform above.": "פרויקט סיום: SmartStock, פלטפורמת המלאי החכמה שלמעלה.", "AWS Training — course completions": "AWS Training — סיום קורסים", "Introduction to AWS Lambda · Introduction to Amazon API Gateway · Lab – Introduction to Amazon DynamoDB.": "Introduction to AWS Lambda · Introduction to Amazon API Gateway · Lab – Introduction to Amazon DynamoDB.", "Writing": "כתיבה", "Things I share on LinkedIn about building SmartStock and breaking into tech.": "דברים שאני משתף בלינקדין על בניית SmartStock והכניסה להייטק.", "December 2026": "דצמבר 2026", "Read on LinkedIn": "קראו בלינקדין", "Let's Build Something Together": "בואו נבנה משהו יחד", "Open to junior backend / full-stack / QA roles in South & Center Israel. The fastest way to see my work is the live SmartStock demo.": "פתוח למשרות Junior Backend / Full-Stack / QA בדרום ובמרכז. הדרך המהירה לראות את העבודה שלי היא הדמו החי של SmartStock.", "Guy Grinberg · Junior Backend / Full-Stack Developer · Sderot, Israel": "גיא גרינברג · מפתח Junior Backend / Full-Stack · שדרות, ישראל", "Light": "בהיר", "Dark": "כהה"};
+  var langBtn = document.getElementById('langToggle');
+  var textNodes = [];
+  (function collect(){
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if(p && (p.tagName==='SCRIPT' || p.tagName==='STYLE')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n; while(n = walker.nextNode()) textNodes.push({node:n, en:n.nodeValue});
+  })();
+  /* currentLang declared above */
+  function applyLang(lang){
+    currentLang = lang;
+    textNodes.forEach(function(item){
+      var key = item.en.trim();
+      if(lang==='he' && HE[key]) item.node.nodeValue = item.en.replace(key, HE[key]);
+      else item.node.nodeValue = item.en;
+    });
+    root.setAttribute('lang', lang==='he' ? 'he' : 'en');
+    root.setAttribute('dir', lang==='he' ? 'rtl' : 'ltr');
+    document.title = lang==='he' ? 'גיא גרינברג — מפתח Junior Backend / Full-Stack'
+                                 : 'Guy Grinberg — Junior Backend / Full-Stack Developer';
+    langBtn.textContent = lang==='he' ? 'EN' : 'עב';
+    langBtn.setAttribute('aria-pressed', lang==='he' ? 'true' : 'false');
+    /* theme button label follows language */
+    var dark = root.getAttribute('data-theme')==='dark';
+    btn.textContent = lang==='he' ? (dark?'בהיר':'כהה') : (dark?'Light':'Dark');
+    try{localStorage.setItem('portfolio-lang', lang)}catch(e){}
+  }
+  langBtn.addEventListener('click', function(){ applyLang(currentLang==='he' ? 'en' : 'he'); });
+  var savedLang = null; try{savedLang = localStorage.getItem('portfolio-lang')}catch(e){}
+  if(savedLang==='he') applyLang('he');
 })();
 </script>
 </body>
