@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guy Grinberg — Junior Backend / Full-Stack Developer</title>
 <meta name="description" content="Guy Grinberg, Junior Backend / Full-Stack Developer. Python, Node.js, React & Applied AI. Builder of SmartStock, a live AI-powered inventory platform.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heyguy27.github.io/">
+<meta property="og:title" content="Guy Grinberg — Junior Backend / Full-Stack Developer">
+<meta property="og:description" content="Python, Node.js, React & Applied AI. Builder of SmartStock, a live AI-powered inventory platform with XGBoost forecasting and a local-LLM agent.">
+<meta property="og:image" content="https://heyguy27.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guy Grinberg — Junior Backend / Full-Stack Developer">
+<meta name="twitter:description" content="Python, Node.js, React & Applied AI. Builder of SmartStock, a live AI-powered inventory platform.">
+<meta name="twitter:image" content="https://heyguy27.github.io/assets/og.png">
 <style>
 :root{
   --bg:#070812; --bg-2:#0c0e22; --surface:#12142c; --surface-2:#191c3a; --text:#f2f3ff; --muted:#c3c8e8;
@@ -157,7 +167,10 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
   <div class="hero">
     <div class="wrap">
       <span class="badge"><span class="dot" aria-hidden="true"></span>Sderot, Israel · Open to junior backend / full-stack roles</span>
-      <h1>Hi, I'm Guy Grinberg.<br><span class="grad">Junior Backend / Full-Stack Developer</span></h1>
+      <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+        <img src="assets/profile.jpg" alt="Guy Grinberg" width="128" height="128" style="width:128px;height:128px;object-fit:cover;border-radius:50%;border:3px solid rgba(124,108,255,.65);box-shadow:0 12px 36px rgba(79,91,255,.35)">
+        <h1 style="margin:0">Hi, I'm Guy Grinberg.<br><span class="grad">Junior Backend / Full-Stack Developer</span></h1>
+      </div>
       <p class="lede">Python, Node.js, React &amp; Applied AI. I build full-stack products end to end — REST APIs, SQL databases, Docker and CI/CD — and I shipped SmartStock, a live AI-powered inventory platform with XGBoost demand forecasting and a local-LLM agent. Engineering background from Rafael, hands-on retail operations experience at Super-Pharm.</p>
       <div class="btns">
         <a class="btn primary" href="https://smartstock-bwn8.onrender.com" target="_blank" rel="noopener">Open live demo</a>
@@ -203,6 +216,28 @@ footer{border-top:1px solid var(--border);padding:30px 0 44px;color:var(--muted)
           <img src="assets/atlas.png" alt="Atlas AI assistant page in SmartStock" loading="lazy">
         </div>
       </div>
+    </article>
+
+    <article class="card" aria-label="SmartStock architecture" style="margin-top:22px">
+      <h3>SmartStock architecture</h3>
+      <p>Three separated services with clear contracts, each tested and deployed independently.</p>
+      <div style="display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <div style="flex:1 1 180px;border:1px solid rgba(124,108,255,.45);border-radius:14px;padding:16px">
+          <strong>React + Vite</strong><br><span>Frontend · Hebrew/RTL · dark/light · dashboards, alerts, purchase orders</span>
+        </div>
+        <div aria-hidden="true" style="align-self:center;font-size:22px">→</div>
+        <div style="flex:1 1 200px;border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:16px">
+          <strong>Node.js / Express REST API</strong><br><span>JWT auth, admin/worker roles · SQLite (WAL) · audit log &amp; undo</span>
+        </div>
+        <div aria-hidden="true" style="align-self:center;font-size:22px">→</div>
+        <div style="flex:1 1 200px;border:1px solid rgba(52,211,153,.45);border-radius:14px;padding:16px">
+          <strong>Python / FastAPI AI service</strong><br><span>XGBoost demand forecast · shrinkage detection from stock movements</span>
+        </div>
+        <div style="flex:1 1 200px;border:1px solid rgba(244,114,182,.45);border-radius:14px;padding:16px">
+          <strong>Atlas · local LLM (Ollama)</strong><br><span>Agent actions in-system · full audit trail · safe undo · data stays on-machine</span>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">Deployment: Docker Compose · GitHub Actions CI (85 backend + 6 Playwright E2E tests) · live demo on Render.</p>
     </article>
 
     <div class="grid">
